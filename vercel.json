@@ -1,7 +1,8 @@
 {
-  "redirects": [{ "source": "/vitrinha", "destination": "/vitrinha/", "permanent": false }],
-  "rewrites": [
-    { "source": "/(.*)", "has": [{ "type": "host", "value": "vitrinha.bion42.com" }], "destination": "https://vitrinha.plowco.workers.dev/$1" },
-    { "source": "/vitrinha/(.*)", "destination": "https://vitrinha.plowco.workers.dev/$1" }
+  "routes": [
+    { "src": "/(.*)", "has": [{ "type": "host", "value": "vitrinha.bion42.com" }], "dest": "https://vitrinha.plowco.workers.dev/$1" },
+    { "src": "/vitrinha", "status": 307, "headers": { "Location": "https://vitrinha.bion42.com/" } },
+    { "src": "/vitrinha/(.*)", "status": 307, "headers": { "Location": "https://vitrinha.bion42.com/$1" } },
+    { "handle": "filesystem" }
   ]
 }
